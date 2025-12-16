@@ -10,36 +10,40 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        fontFamily: 'Roboto', // Default clean font
-        primaryColor: Colors.black,
+        fontFamily: 'Roboto',
+        primaryColor: const Color(0xFFE91E63),
         scaffoldBackgroundColor: Colors.white,
+        colorScheme: ColorScheme.fromSwatch().copyWith(
+          secondary: const Color(0xFFF06292),
+        ),
       ),
       home: DefaultTabController(
         length: 3,
         child: Scaffold(
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: Colors.white.withOpacity(0.9),
             elevation: 0,
             title: const Text(
-              "NATURE",
+              "OUR STORY",
               style: TextStyle(
-                color: Colors.black,
+                color: Color(0xFFC2185B),
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2.0,
-                fontSize: 16,
+                letterSpacing: 3.0,
+                fontSize: 18,
               ),
             ),
             centerTitle: true,
             bottom: const TabBar(
-              labelColor: Colors.black,
+              labelColor: Color(0xFFC2185B),
               unselectedLabelColor: Colors.grey,
-              indicatorColor: Colors.black,
+              indicatorColor: Color(0xFFC2185B),
               indicatorSize: TabBarIndicatorSize.label,
-              indicatorWeight: 2,
+              indicatorWeight: 3,
               tabs: [
-                Tab(text: "Forest"),
-                Tab(text: "Love"),
-                Tab(text: "Peace"), // "Happy" -> "Peace" for more minimal vibe
+                Tab(text: "First Date", icon: Icon(Icons.date_range)),
+                Tab(text: "Memories", icon: Icon(Icons.favorite)),
+                Tab(text: "Forever", icon: Icon(Icons.all_inclusive)),
               ],
             ),
           ),
@@ -47,54 +51,54 @@ class MyApp extends StatelessWidget {
             children: [
               AnimatedTab(
                 imageUrl:
-                    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&q=80",
-                color: const Color(0xFF2E7D32), // Muted Green
-                title: "Deep Forest",
-                subtitle: "Tranquility in the woods",
+                    "https://images.unsplash.com/photo-1517867065801-e20f4846059c?w=500&q=80",
+                color: const Color(0xFFF06292), // Pink 300
+                title: "First Date",
+                subtitle: "The beginning of forever",
                 description:
-                    "Nature in its purest form offers a sanctuary for the soul. Breathe in the calmness of the ancient trees and misty mountains.",
+                    "Do you remember the butterflies? The first time our eyes met and the world stood still. It was the start of something beautiful.",
                 extraContent: [
-                  "Ancient Trees",
-                  "Mountain Peaks",
-                  "Morning Mist",
-                  "Clear Streams",
+                  "Coffee Shop",
+                  "Nervous Smiles",
+                  "Long Talks",
+                  "Sparks Fly",
                 ],
-                buttonText: "Explore",
-                buttonIcon: Icons.arrow_forward,
+                buttonText: "Relive Moment",
+                buttonIcon: Icons.timelapse,
               ),
               AnimatedTab(
                 imageUrl:
                     "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&q=80",
-                color: const Color(0xFFD81B60), // Muted Pink
-                title: "Love Nature",
-                subtitle: "Protect what we love",
+                color: const Color(0xFFBA68C8), // Purple 300
+                title: "Sweet Memories",
+                subtitle: "Every moment with you",
                 description:
-                    "Caring for our planet is the ultimate act of love. Let us preserve the beauty of our world for generations to come.",
+                    "Collecting moments, not things. Every laugh, every tear, and every adventure with you is a treasure I hold dear to my heart.",
                 extraContent: [
-                  "Eco Balance",
-                  "Planet Protection",
-                  "Sustainable Life",
-                  "Green Future",
+                  "Beach Walks",
+                  "Movie Nights",
+                  "Travel Logs",
+                  "Silly Selfies",
                 ],
-                buttonText: "Join Movement",
-                buttonIcon: Icons.favorite_border,
+                buttonText: "View Gallery",
+                buttonIcon: Icons.photo_album,
               ),
               AnimatedTab(
                 imageUrl:
-                    "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&q=80",
-                color: const Color(0xFF00796B), // Muted Teal
-                title: "Inner Peace",
-                subtitle: "Find yourself in nature",
+                    "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=500&q=80",
+                color: const Color(0xFFE57373), // Red 300
+                title: "Forever Us",
+                subtitle: "Growing old together",
                 description:
-                    "True happiness is found in the silence of nature. Disconnect to reconnect with your inner self and find serenity.",
+                    "I promise to be there for you, through thick and thin. To love you more each day than the day before, until the end of time.",
                 extraContent: [
-                  "Mindfulness",
-                  "Meditation",
-                  "Soul Healing",
-                  "Positive Energy",
+                  "Endless Love",
+                  "Trust & Care",
+                  "Future Plans",
+                  "Growing Old",
                 ],
-                buttonText: "Find Peace",
-                buttonIcon: Icons.self_improvement,
+                buttonText: "Make a Promise",
+                buttonIcon: Icons.volunteer_activism,
               ),
             ],
           ),
@@ -168,13 +172,13 @@ class _AnimatedTabState extends State<AnimatedTab> {
       controller: _scrollController,
       child: Column(
         crossAxisAlignment:
-            CrossAxisAlignment.start, // Left align for minimal feel
+            CrossAxisAlignment.center, // Center align for romantic feel
         children: [
           AnimatedOpacity(
             opacity: _opacity,
             duration: const Duration(milliseconds: 500),
             child: Container(
-              height: 350,
+              height: 400,
               width: double.infinity,
               decoration: BoxDecoration(
                 image: DecorationImage(
@@ -182,39 +186,53 @@ class _AnimatedTabState extends State<AnimatedTab> {
                   fit: BoxFit.cover,
                 ),
                 borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(0),
-                  bottomRight: Radius.circular(0),
+                  bottomLeft: Radius.circular(50),
+                  bottomRight: Radius.circular(50),
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: widget.color.withOpacity(0.4),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
               ),
               child: Container(
                 decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(50),
+                    bottomRight: Radius.circular(50),
+                  ),
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, Colors.black.withOpacity(0.6)],
+                    colors: [Colors.transparent, widget.color.withOpacity(0.8)],
                   ),
                 ),
-                padding: const EdgeInsets.all(30),
-                alignment: Alignment.bottomLeft,
+                padding: const EdgeInsets.all(40),
+                alignment: Alignment.bottomCenter,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       widget.title,
                       style: const TextStyle(
-                        fontSize: 32,
+                        fontFamily:
+                            'Cursive', // Tries to use a cursive font if available, else falls back
+                        fontSize: 40,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
-                        letterSpacing: 1.2,
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 10),
                     Text(
                       widget.subtitle,
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white70,
+                        fontStyle: FontStyle.italic,
+                        letterSpacing: 1.2,
                       ),
                     ),
                   ],
@@ -228,66 +246,58 @@ class _AnimatedTabState extends State<AnimatedTab> {
               opacity: _opacity,
               duration: const Duration(milliseconds: 700),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     widget.description,
-                    style: const TextStyle(
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
                       fontSize: 16,
                       height: 1.8,
-                      color: Colors.black87,
+                      color: Colors.grey[700],
                     ),
                   ),
                   const SizedBox(height: 40),
                   Wrap(
                     spacing: 12,
                     runSpacing: 12,
+                    alignment: WrapAlignment.center,
                     children: widget.extraContent.map((content) {
-                      return Container(
+                      return Chip(
+                        label: Text(content),
+                        backgroundColor: widget.color.withOpacity(0.1),
+                        labelStyle: TextStyle(
+                          color: widget.color,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        side: BorderSide.none,
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
+                          horizontal: 10,
                           vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey[300]!),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          content,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[700],
-                            fontWeight: FontWeight.w500,
-                          ),
                         ),
                       );
                     }).toList(),
                   ),
-                  const SizedBox(height: 40),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: OutlinedButton.icon(
-                      onPressed: () => print("${widget.buttonText} pressed"),
-                      icon: Icon(widget.buttonIcon, size: 18),
-                      label: Text(widget.buttonText),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: widget.color,
-                        side: BorderSide(color: widget.color),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 16,
-                        ),
-                        textStyle: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            0,
-                          ), // Sharp corners
-                        ),
+                  const SizedBox(height: 50),
+                  ElevatedButton.icon(
+                    onPressed: () => print("${widget.buttonText} pressed"),
+                    icon: Icon(widget.buttonIcon),
+                    label: Text(widget.buttonText),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: widget.color,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 40,
+                        vertical: 15,
                       ),
+                      textStyle: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      elevation: 8,
+                      shadowColor: widget.color.withOpacity(0.5),
                     ),
                   ),
                 ],
